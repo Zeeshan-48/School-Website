@@ -6,14 +6,29 @@ const rateLimit = require('express-rate-limit');
 
 const app = express();
 
+// Trust Render/cloud reverse proxy so req.protocol is 'https' and rate limiting uses real client IPs
+app.set('trust proxy', 1);
+
 // Security Headers
 app.use(helmet({
   crossOriginResourcePolicy: false,
 }));
 
-// CORS configuration (Restrict in production)
+// CORS configuration (Restrict in production, normalize trailing slashes & support multiple origins)
+const allowedOrigins = (process.env.FRONTEND_URL || '')
+  .split(',')
+  .map((origin) => origin.trim().replace(/\/+$/, ''))
+  .filter(Boolean);
+
 const corsOptions = {
-  origin: process.env.NODE_ENV === 'production' ? process.env.FRONTEND_URL : '*',
+  origin: process.env.NODE_ENV === 'production'
+    ? (origin, callback) => {
+        if (!origin || allowedOrigins.includes(origin.replace(/\/+$/, ''))) {
+          return callback(null, true);
+        }
+        return callback(new Error('Not allowed by CORS'));
+      }
+    : '*',
   optionsSuccessStatus: 200
 };
 app.use(cors(corsOptions));
