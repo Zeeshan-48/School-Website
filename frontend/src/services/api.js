@@ -42,7 +42,7 @@ api.interceptors.response.use(
     return response;
   },
   (error) => {
-    if (error.response && error.response.status === 401) {
+    if (error.response && error.response.status === 401 && !error.config?.url?.includes('/auth/login')) {
       // Clear token and force a reload/redirect to login
       localStorage.removeItem('adminToken');
       window.location.href = '/admin/login';

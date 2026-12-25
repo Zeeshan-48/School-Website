@@ -52,7 +52,7 @@ export const Hero = () => {
     return (
         // mt-[73px] on mobile and mt-[77px] on sm+ perfectly offset the fixed navbar.
         // min-h-[43vh] on mobile keeps the compact mobile banner, and lg:min-h-[calc(100vh-77px)] fits the full screen on desktop.
-        <section className="relative w-full bg-slate-950 mt-[73px/] sm:mt-[77px/] min-h-[43vh] lg:min-h-[calc(100vh-77px)] flex items-center overflow-hidden">
+        <section className="relative w-full bg-slate-950 mt-[73px] sm:mt-[77px] min-h-[43vh] lg:min-h-[calc(100vh-77px)] flex items-center overflow-hidden">
 
             {/* Carousel Layer */}
             <div className="absolute inset-0 z-0">
