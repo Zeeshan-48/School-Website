@@ -39,6 +39,24 @@
   }
 }
 
+/* Hero viewport sizing below fixed Navbar (73px mobile, 77px sm+) */
+.hero-viewport {
+  margin-top: 73px;
+  min-height: 43vh;
+}
+
+@media (min-width: 640px) {
+  .hero-viewport {
+    margin-top: 77px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero-viewport {
+    min-height: calc(100vh - 77px);
+  }
+}
+
 /* Custom Typography Utilities */
 .font-poppins {
   font-family: 'Poppins', 'Inter', system-ui, sans-serif;

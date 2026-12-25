@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ChevronLeft, ChevronRight, ArrowRight, Award, Send, CheckCircle2, Sparkles, User, Phone, BookOpen } from 'lucide-react';
 import { HERO_SLIDES } from '../../data/hero';
@@ -11,6 +11,7 @@ export const Hero = () => {
     const [isSubmitted, setIsSubmitted] = useState(false);
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [submitError, setSubmitError] = useState('');
+    const touchStartX = useRef(null);
     const [formData, setFormData] = useState({
         parentName: '',
         phone: '',
@@ -26,6 +27,20 @@ export const Hero = () => {
 
     const nextSlide = () => setCurrentSlide((prev) => (prev + 1) % HERO_SLIDES.length);
     const prevSlide = () => setCurrentSlide((prev) => (prev - 1 + HERO_SLIDES.length) % HERO_SLIDES.length);
+
+    const handleTouchStart = (e) => {
+        touchStartX.current = e.touches[0].clientX;
+    };
+
+    const handleTouchEnd = (e) => {
+        if (touchStartX.current === null) return;
+        const deltaX = touchStartX.current - e.changedTouches[0].clientX;
+        if (Math.abs(deltaX) > 40) {
+            if (deltaX > 0) nextSlide();
+            else prevSlide();
+        }
+        touchStartX.current = null;
+    };
 
     const handleSubmit = async (e) => {
         e.preventDefault();
@@ -57,9 +72,11 @@ export const Hero = () => {
     const slide = HERO_SLIDES[currentSlide];
 
     return (
-        // mt-[73px] on mobile and mt-[77px] on sm+ perfectly offset the fixed navbar.
-        // min-h-[43vh] on mobile keeps the compact mobile banner, and lg:min-h-[calc(100vh-77px)] fits the full screen on desktop.
-        <section className="relative w-full bg-slate-950 mt-[73px/] sm:mt-[77px/] min-h-[43vh] lg:min-h-[calc(100vh-77px)] flex items-center overflow-hidden">
+        <section
+            onTouchStart={handleTouchStart}
+            onTouchEnd={handleTouchEnd}
+            className="hero-viewport relative w-full bg-slate-950 flex items-center overflow-hidden"
+        >
 
             {/* Carousel Layer */}
             <div className="absolute inset-0 z-0">
@@ -79,55 +96,56 @@ export const Hero = () => {
                             className="absolute inset-0 w-full h-full object-cover object-center"
                         />
                         {/* Gradients */}
-                        <div className="absolute inset-0 z-20 bg-linear-to-r from-slate-950/90 via-slate-950/60 to-slate-950/20" />
-                        <div className="absolute inset-0 z-20 bg-linear-to-t from-slate-950/90 via-transparent to-transparent opacity-70 lg:opacity-50" />
+                        <div className="absolute inset-0 z-20 bg-linear-to-r from-slate-950/90 via-slate-950/65 to-slate-950/25" />
+                        <div className="absolute inset-0 z-20 bg-linear-to-t from-slate-950/85 via-slate-950/20 to-slate-950/20 opacity-85 lg:opacity-50" />
                     </motion.div>
                 </AnimatePresence>
             </div>
 
-            {/* Side Floating Navigation Controls */}
+            {/* Side Floating Navigation Controls (Tablet/Desktop only so mobile text stays unobstructed) */}
             <button
                 onClick={prevSlide}
-                className="absolute left-2 sm:left-6 top-1/2 -translate-y-1/2 z-20 w-8 h-8 sm:w-12 sm:h-12 rounded-full bg-slate-950/40 hover:bg-[#166534] text-white border border-white/20 hover:border-lime-400 backdrop-blur-md flex items-center justify-center transition-all duration-300 shadow-2xl cursor-pointer hover:scale-110 group"
+                className="hidden sm:flex absolute left-6 top-1/2 -translate-y-1/2 z-20 w-11 h-11 lg:w-12 lg:h-12 rounded-full bg-slate-950/40 hover:bg-[#166534] text-white border border-white/20 hover:border-lime-400 backdrop-blur-md items-center justify-center transition-all duration-300 shadow-2xl cursor-pointer hover:scale-110 group"
                 aria-label="Previous Slide"
             >
-                <ChevronLeft className="w-4 h-4 sm:w-6 sm:h-6 text-white group-hover:-translate-x-0.5 transition-transform" />
+                <ChevronLeft className="w-5 h-5 lg:w-6 lg:h-6 text-white group-hover:-translate-x-0.5 transition-transform" />
             </button>
 
             <button
                 onClick={nextSlide}
-                className="absolute right-2 sm:right-6 top-1/2 -translate-y-1/2 z-20 w-8 h-8 sm:w-12 sm:h-12 rounded-full bg-slate-950/40 hover:bg-[#166534] text-white border border-white/20 hover:border-lime-400 backdrop-blur-md flex items-center justify-center transition-all duration-300 shadow-2xl cursor-pointer hover:scale-110 group"
+                className="hidden sm:flex absolute right-6 top-1/2 -translate-y-1/2 z-20 w-11 h-11 lg:w-12 lg:h-12 rounded-full bg-slate-950/40 hover:bg-[#166534] text-white border border-white/20 hover:border-lime-400 backdrop-blur-md items-center justify-center transition-all duration-300 shadow-2xl cursor-pointer hover:scale-110 group"
                 aria-label="Next Slide"
             >
-                <ChevronRight className="w-4 h-4 sm:w-6 sm:h-6 text-white group-hover:translate-x-0.5 transition-transform" />
+                <ChevronRight className="w-5 h-5 lg:w-6 lg:h-6 text-white group-hover:translate-x-0.5 transition-transform" />
             </button>
 
             {/* Content Container */}
-            <div className="relative z-10 w-full h-full max-w-7xl mx-auto px-12 sm:px-20 lg:px-20 2xl:px-8 py-8 sm:py-10 lg:py-5 2xl:py-6">
+            <div className="relative z-10 w-full h-full max-w-7xl mx-auto px-5 sm:px-20 lg:px-20 2xl:px-8 py-7 sm:py-10 lg:py-5 2xl:py-6">
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 xl:gap-12 h-full items-center">
 
                     {/* Left Column: Carousel Content */}
-                    <div className="lg:col-span-7 space-y-2.5 sm:space-y-4 flex flex-col items-center lg:items-start text-center lg:text-left">
+                    <div className="lg:col-span-7 space-y-2.5 sm:space-y-4 flex flex-col items-start text-left">
 
-                        {/* Badge */}
+                        {/* Editorial Eyebrow on mobile, Badge on sm+ */}
                         <motion.div
                             key={`badge-${slide.id}`}
-                            initial={{ opacity: 0, y: 20 }}
+                            initial={{ opacity: 0, y: 12 }}
                             animate={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.6, delay: 0.3 }}
-                            className="inline-flex items-center gap-1.5 sm:gap-2 px-3 py-1 sm:px-4 sm:py-1.5 rounded-full bg-[#F0FDF4]/90 border border-green-400/40 text-[#166534] text-[10px] sm:text-sm font-bold backdrop-blur-md shadow-sm"
+                            transition={{ duration: 0.45, delay: 0.1 }}
+                            className="inline-flex items-center gap-2 sm:px-4 sm:py-1.5 sm:rounded-full sm:bg-[#F0FDF4]/90 sm:border sm:border-green-400/40 text-lime-300 sm:text-[#166534] text-[10px] sm:text-sm font-semibold sm:font-bold sm:backdrop-blur-md sm:shadow-sm"
                         >
-                            <Award className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#166534]" />
-                            <span className="uppercase tracking-wider">{slide.badge}</span>
+                            <span className="w-4 h-0.5 bg-lime-400 rounded-full sm:hidden" />
+                            <Award className="hidden sm:block w-4 h-4 text-[#166534]" />
+                            <span className="uppercase tracking-[0.14em] sm:tracking-wider">{slide.badge}</span>
                         </motion.div>
 
                         {/* Title */}
                         <motion.h1
                             key={`title-${slide.id}`}
-                            initial={{ opacity: 0, y: 20 }}
+                            initial={{ opacity: 0, y: 14 }}
                             animate={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.6, delay: 0.4 }}
-                            className="font-poppins text-[21px] sm:text-4xl lg:text-4xl xl:text-5xl 2xl:text-6xl font-extrabold text-white leading-tight tracking-tight drop-shadow-lg"
+                            transition={{ duration: 0.45, delay: 0.18 }}
+                            className="font-poppins text-[19px] sm:text-4xl lg:text-4xl xl:text-5xl 2xl:text-6xl font-semibold sm:font-extrabold text-white leading-[1.24] sm:leading-tight tracking-[-0.01em] sm:tracking-tight max-w-[22ch] sm:max-w-none drop-shadow-sm sm:drop-shadow-lg"
                         >
                             {slide.title}
                         </motion.h1>
@@ -135,41 +153,73 @@ export const Hero = () => {
                         {/* Subtitle */}
                         <motion.p
                             key={`sub-${slide.id}`}
-                            initial={{ opacity: 0, y: 20 }}
+                            initial={{ opacity: 0, y: 14 }}
                             animate={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.6, delay: 0.5 }}
-                            className="font-inter text-slate-200 text-xs sm:text-base lg:text-lg leading-relaxed max-w-xl mb-2 sm:mb-6 drop-shadow-md"
+                            transition={{ duration: 0.45, delay: 0.24 }}
+                            className="font-inter text-slate-200/90 text-[12.5px] sm:text-base lg:text-lg font-normal leading-[1.55] sm:leading-relaxed max-w-[38ch] sm:max-w-xl mb-1.5 sm:mb-6"
                         >
                             {slide.subtitle}
                         </motion.p>
 
-                        {/* Call to Actions & Slide Controls */}
+                        {/* Call to Actions */}
                         <motion.div
                             key={`cta-${slide.id}`}
-                            initial={{ opacity: 0, y: 20 }}
+                            initial={{ opacity: 0, y: 14 }}
                             animate={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.6, delay: 0.6 }}
-                            className="flex flex-wrap items-center justify-center lg:justify-start gap-2.5 sm:gap-5 pt-1 sm:pt-2"
+                            transition={{ duration: 0.45, delay: 0.3 }}
+                            className="flex flex-wrap items-center justify-start gap-2.5 sm:gap-5 pt-1 sm:pt-2"
                         >
-                            <Button to={slide.ctaPrimaryLink} variant="primary" size="lg" icon={ArrowRight}>
+                            <Button
+                                to={slide.ctaPrimaryLink}
+                                variant="primary"
+                                size="lg"
+                                icon={ArrowRight}
+                                className="rounded-lg! sm:rounded-full! px-4! py-2! sm:px-8! sm:py-3.5! text-xs! sm:text-lg! font-semibold!"
+                            >
                                 {slide.ctaPrimary}
                             </Button>
-                            <Button to={slide.ctaSecondaryLink} variant="white" size="lg">
+                            <Button
+                                to={slide.ctaSecondaryLink}
+                                variant="white"
+                                size="lg"
+                                className="rounded-lg! sm:rounded-full! px-4! py-2! sm:px-8! sm:py-3.5! text-xs! sm:text-lg! font-medium! sm:font-semibold! bg-white/12! text-white! border-white/25! hover:bg-white/20! sm:bg-white! sm:text-slate-900! sm:border-slate-200! sm:hover:bg-[#166534]! sm:hover:text-white!"
+                            >
                                 {slide.ctaSecondary}
                             </Button>
                         </motion.div>
 
-                        {/* Carousel Indicator Dots */}
-                        <div className="flex items-center justify-center lg:justify-start gap-2 sm:gap-2.5 pt-3 sm:pt-8 w-full">
-                            {HERO_SLIDES.map((_, index) => (
+                        {/* Bottom Slide Indicators + Compact Mobile Controls */}
+                        <div className="flex items-center justify-between sm:justify-start gap-2.5 pt-3 sm:pt-8 w-full">
+                            <div className="flex items-center gap-1.5 sm:gap-2.5">
+                                {HERO_SLIDES.map((_, index) => (
+                                    <button
+                                        key={index}
+                                        onClick={() => setCurrentSlide(index)}
+                                        className={`h-1 sm:h-2 rounded-full transition-all duration-300 cursor-pointer ${currentSlide === index ? 'w-6 sm:w-10 bg-lime-400' : 'w-2 sm:w-2.5 bg-white/35 hover:bg-white/70'
+                                            }`}
+                                        aria-label={`Go to slide ${index + 1}`}
+                                    />
+                                ))}
+                            </div>
+
+                            <div className="flex sm:hidden items-center gap-1.5">
                                 <button
-                                    key={index}
-                                    onClick={() => setCurrentSlide(index)}
-                                    className={`h-2.5 rounded-full transition-all duration-500 cursor-pointer ${currentSlide === index ? 'w-10 bg-lime-400 shadow-[0_0_10px_rgba(163,230,53,0.5)]' : 'w-2.5 bg-white/40 hover:bg-white/70'
-                                        }`}
-                                    aria-label={`Go to slide ${index + 1}`}
-                                />
-                            ))}
+                                    type="button"
+                                    onClick={prevSlide}
+                                    className="w-7 h-7 rounded-lg bg-white/10 border border-white/20 text-white/90 flex items-center justify-center active:scale-95 transition-transform"
+                                    aria-label="Previous Slide"
+                                >
+                                    <ChevronLeft className="w-4 h-4" />
+                                </button>
+                                <button
+                                    type="button"
+                                    onClick={nextSlide}
+                                    className="w-7 h-7 rounded-lg bg-white/10 border border-white/20 text-white/90 flex items-center justify-center active:scale-95 transition-transform"
+                                    aria-label="Next Slide"
+                                >
+                                    <ChevronRight className="w-4 h-4" />
+                                </button>
+                            </div>
                         </div>
 
                     </div>

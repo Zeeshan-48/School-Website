@@ -15,10 +15,12 @@ app.use(helmet({
 }));
 
 // CORS configuration (Restrict in production, normalize trailing slashes & support multiple origins)
-const allowedOrigins = (process.env.FRONTEND_URL || '')
+const defaultAllowedOrigins = ['https://school-website-sable-delta.vercel.app'];
+const envOrigins = (process.env.FRONTEND_URL || '')
   .split(',')
   .map((origin) => origin.trim().replace(/\/+$/, ''))
   .filter(Boolean);
+const allowedOrigins = Array.from(new Set([...defaultAllowedOrigins, ...envOrigins]));
 
 const corsOptions = {
   origin: process.env.NODE_ENV === 'production'
