@@ -9,6 +9,8 @@ import { createInquiry } from '../../services/admissionService';
 export const Hero = () => {
     const [currentSlide, setCurrentSlide] = useState(0);
     const [isSubmitted, setIsSubmitted] = useState(false);
+    const [isSubmitting, setIsSubmitting] = useState(false);
+    const [submitError, setSubmitError] = useState('');
     const [formData, setFormData] = useState({
         parentName: '',
         phone: '',
@@ -27,23 +29,28 @@ export const Hero = () => {
 
     const handleSubmit = async (e) => {
         e.preventDefault();
-        if (formData.parentName && formData.phone) {
-            try {
-                await createInquiry({
-                    fullName: formData.parentName,
-                    email: 'Not Provided (Quick Enquiry)',
-                    phone: formData.phone,
-                    subject: `Quick Admission Enquiry - ${formData.grade}`,
-                    message: `Parent/Guardian ${formData.parentName} submitted a quick admission enquiry for ${formData.grade} grade. Please contact them at ${formData.phone}.`
-                });
-                setIsSubmitted(true);
-                setTimeout(() => {
-                    setIsSubmitted(false);
-                    setFormData({ parentName: '', phone: '', grade: 'Nursery' });
-                }, 5000);
-            } catch (error) {
-                console.error('Failed to submit quick enquiry', error);
-            }
+        if (!formData.parentName || !formData.phone) return;
+
+        setIsSubmitting(true);
+        setSubmitError('');
+        try {
+            await createInquiry({
+                fullName: formData.parentName,
+                email: 'Not Provided (Quick Enquiry)',
+                phone: formData.phone,
+                subject: `Quick Admission Enquiry - ${formData.grade}`,
+                message: `Parent/Guardian ${formData.parentName} submitted a quick admission enquiry for ${formData.grade} grade. Please contact them at ${formData.phone}.`
+            });
+            setIsSubmitted(true);
+            setTimeout(() => {
+                setIsSubmitted(false);
+                setFormData({ parentName: '', phone: '', grade: 'Nursery' });
+            }, 5000);
+        } catch (error) {
+            console.error('Failed to submit quick enquiry', error);
+            setSubmitError('Unable to submit right now. Please try again in a moment.');
+        } finally {
+            setIsSubmitting(false);
         }
     };
 
@@ -52,7 +59,7 @@ export const Hero = () => {
     return (
         // mt-[73px] on mobile and mt-[77px] on sm+ perfectly offset the fixed navbar.
         // min-h-[43vh] on mobile keeps the compact mobile banner, and lg:min-h-[calc(100vh-77px)] fits the full screen on desktop.
-        <section className="relative w-full bg-slate-950 mt-[73px] sm:mt-[77px] min-h-[43vh] lg:min-h-[calc(100vh-77px)] flex items-center overflow-hidden">
+        <section className="relative w-full bg-slate-950 mt-[73px/] sm:mt-[77px/] min-h-[43vh] lg:min-h-[calc(100vh-77px)] flex items-center overflow-hidden">
 
             {/* Carousel Layer */}
             <div className="absolute inset-0 z-0">
@@ -96,7 +103,7 @@ export const Hero = () => {
             </button>
 
             {/* Content Container */}
-            <div className="relative z-10 w-full h-full max-w-7xl mx-auto px-12 sm:px-20 lg:px-20 2xl:px-8 py-8 sm:py-10 lg:py-5 2xl:py-8">
+            <div className="relative z-10 w-full h-full max-w-7xl mx-auto px-12 sm:px-20 lg:px-20 2xl:px-8 py-8 sm:py-10 lg:py-5 2xl:py-6">
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 xl:gap-12 h-full items-center">
 
                     {/* Left Column: Carousel Content */}
@@ -273,13 +280,20 @@ export const Hero = () => {
                                             </div>
                                         </div>
 
+                                        {submitError && (
+                                            <p className="text-xs text-rose-600 bg-rose-50 border border-rose-200 rounded-lg px-3 py-2 font-medium">
+                                                {submitError}
+                                            </p>
+                                        )}
+
                                         {/* Submit Button */}
                                         <button
                                             type="submit"
-                                            className="w-full bg-[#166534] hover:bg-emerald-800 text-white font-bold py-3 2xl:py-3.5 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 flex items-center justify-center gap-2 cursor-pointer mt-2 2xl:mt-3 group"
+                                            disabled={isSubmitting}
+                                            className="w-full bg-[#166534] hover:bg-emerald-800 text-white font-bold py-3 2xl:py-3.5 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 flex items-center justify-center gap-2 .cursor-pointer mt-2 2xl:mt-3 group disabled:opacity-60 disabled:cursor-not-allowed"
                                         >
                                             <Send className="w-4 h-4 text-lime-400 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 transition-transform" />
-                                            <span>Submit Admission Enquiry</span>
+                                            <span>{isSubmitting ? 'Submitting...' : 'Submit Admission Enquiry'}</span>
                                         </button>
 
                                         <p className="text-[11px] text-center text-slate-500 pt-0.5 font-medium">

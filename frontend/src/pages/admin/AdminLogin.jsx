@@ -5,7 +5,6 @@ import { useApp } from '../../context/AppContext';
 import { ROUTES } from '../../utils/routes';
 import api from '../../services/api';
 import { ShieldCheck, Lock, User, ArrowLeft, KeyRound, AlertCircle } from 'lucide-react';
-import schoolLogo from '../../assets/logo.png';
 
 export const AdminLogin = () => {
   const navigate = useNavigate();
@@ -41,7 +40,7 @@ export const AdminLogin = () => {
         navigate(ROUTES.ADMIN_DASHBOARD);
       }
     } catch (error) {
-      if (error.response && error.response.data.message) {
+      if (error.response?.data?.message) {
         setErrorMsg(error.response.data.message);
       } else {
         setErrorMsg('Something went wrong. Please try again.');
@@ -61,7 +60,7 @@ export const AdminLogin = () => {
         {/* Back to Home Button */}
         <Link
           to={ROUTES.HOME}
-          className="inline-flex items-center gap-2 text-gray-500 hover:text-white text-xs font-semibold mb-6 transition-colors group"
+          className="inline-flex items-center gap-2 text-gray-500 hover:text-[#166534] text-xs font-semibold mb-6 transition-colors group"
         >
           <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
           <span>Back to Main Website</span>
@@ -111,7 +110,7 @@ export const AdminLogin = () => {
                   value={credentials.username}
                   onChange={handleChange}
                   placeholder="admin or admin@school.com"
-                  className="w-full bg-white border border-gray-200 rounded-xl py-3.5 pl-11 pr-4 text-sm text-gray-900 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent transition-all"
+                  className="w-full bg-white border .border-gray-200 rounded-xl py-3.5 pl-11 pr-4 text-sm .text-gray-900 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent transition-all"
                 />
               </div>
             </div>
@@ -129,7 +128,7 @@ export const AdminLogin = () => {
                   value={credentials.password}
                   onChange={handleChange}
                   placeholder="••••••••"
-                  className="w-full bg-white border border-gray-200 rounded-xl py-3.5 pl-11 pr-4 text-sm text-gray-900 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent transition-all"
+                  className="w-full bg-white border .border-gray-200 rounded-xl py-3.5 pl-11 pr-4 text-sm .text-gray-900 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent transition-all"
                 />
               </div>
             </div>
