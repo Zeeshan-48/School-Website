@@ -22,7 +22,7 @@ export const Footer = () => {
                 />
               </div>
               <div className="flex flex-col">
-                <span className="font-poppins text-lg sm:text-xl font-extrabold tracking-tight text-white leading-tight block">
+                <span className="font-poppins text-base sm:text-xl font-extrabold tracking-tight text-white leading-tight block">
                   APEX <span className="text-[#22C55E]">SCHOOL</span>
                 </span>
                 <span className="text-[10px] sm:text-xs text-lime-400 font-bold tracking-wider uppercase mt-0.5 block">
@@ -30,7 +30,7 @@ export const Footer = () => {
                 </span>
               </div>
             </Link>
-            <p className="text-green-100/80 text-sm leading-relaxed max-w-sm">
+            <p className="text-green-100/80 text-xs sm:text-sm leading-relaxed max-w-sm">
               Empowering students through academic excellence, character building, innovation, and global values since {SCHOOL_INFO.established}.
             </p>
             <div className="flex items-center gap-3 pt-2">
@@ -47,9 +47,9 @@ export const Footer = () => {
           </div>
 
           {/* Column 2: Quick Links */}
-          <div className="col-span-1 space-y-4">
-            <h4 className="font-poppins text-white text-base font-bold tracking-wider uppercase">Quick Links</h4>
-            <ul className="space-y-2.5 text-sm">
+          <div className="col-span-1 space-y-3 sm:space-y-4">
+            <h4 className="font-poppins text-white text-xs sm:text-base font-bold tracking-wider uppercase">Quick Links</h4>
+            <ul className="space-y-2 sm:space-y-2.5 text-xs sm:text-sm">
               {[
                 { name: 'Home', path: ROUTES.HOME },
                 { name: 'About', path: ROUTES.ABOUT },
@@ -68,10 +68,10 @@ export const Footer = () => {
           </div>
 
           {/* Column 3: Contact */}
-          <div className="col-span-1 space-y-6 mt-0">
+          <div className="col-span-1 space-y-4 sm:space-y-6 mt-0">
             <div>
-              <h4 className="font-poppins text-white text-base font-bold tracking-wider uppercase mb-4">Contact Us</h4>
-              <ul className="space-y-3 text-sm">
+              <h4 className="font-poppins text-white text-xs sm:text-base font-bold tracking-wider uppercase mb-3 sm:mb-4">Contact Us</h4>
+              <ul className="space-y-2.5 sm:space-y-3 text-xs sm:text-sm">
                 <li className="flex items-start gap-3 text-green-100/80">
                   <MapPin className="w-5 h-5 text-lime-400 shrink-0 mt-0.5" />
                   <a
@@ -97,7 +97,7 @@ export const Footer = () => {
 
           {/* Admissions Button (Bottom of Quick Links & Contact) */}
           <div className="col-span-2 lg:col-span-2 flex justify-center pt-2 sm:pt-4">
-            <Link to={ROUTES.ADMISSION} className="inline-flex items-center justify-center gap-2 w-full max-w-md py-3 px-4 bg-[#166534] hover:bg-emerald-600 text-white text-sm font-bold rounded-xl border border-green-500/30 shadow-md transition-all group">
+            <Link to={ROUTES.ADMISSION} className="inline-flex items-center justify-center gap-2 w-full max-w-md py-2.5 sm:py-3 px-4 bg-[#166534] hover:bg-emerald-600 text-white text-xs sm:text-sm font-bold rounded-xl border border-green-500/30 shadow-md transition-all group">
               <span>Admissions 2026-27</span>
               <ArrowUpRight className="w-4 h-4 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 transition-transform text-lime-400" />
             </Link>
@@ -106,34 +106,16 @@ export const Footer = () => {
         </div>
 
         {/* Bottom Bar Copyright */}
-        <div className="pt-4 sm:pt-6 flex flex-col md:flex-row items-center justify-between text-[11px] sm:text-xs text-green-200/70 gap-4 text-center">
+        <div className="pt-4 sm:pt-6 flex flex-col sm:flex-row items-center justify-between text-[11px] sm:text-xs text-green-200/70 gap-3 text-center">
           {/* Left: Copyright */}
-          <p className="w-full md:w-1/3 md:text-left leading-relaxed">
+          <p className="sm:text-left leading-relaxed">
             © {new Date().getFullYear()} {SCHOOL_INFO.name}. All Rights Reserved.
           </p>
 
-          {/* Wrapper to align Dev (left) and Legal (right) on the same line for mobile */}
-          <div className="w-full md:w-2/3 flex items-center justify-between mt-2 md:mt-0">
-            
-            {/* Developer Credit: Left on mobile, Center on desktop */}
-            <div className="flex items-center md:w-1/2 md:justify-center text-[10px] sm:text-[11px] md:text-xs text-left">
-              <a 
-                href="https://bnintelhub.com/" 
-                target="_blank" 
-                rel="noopener noreferrer" 
-                className="text-green-200/90 hover:text-lime-400 transition-colors font-medium inline-flex items-center gap-1"
-              >
-                <span className="hidden sm:inline">Developed By</span>
-                <span className="inline sm:hidden">Dev By</span>
-                <span className="text-lime-400 font-bold hover:underline">BN IntelHub</span>
-              </a>
-            </div>
-
-            {/* Legal Links: Right on mobile, Right on desktop */}
-            <div className="flex items-center justify-end gap-2 sm:gap-6 md:w-1/2 md:justify-end text-[10px] sm:text-[11px] md:text-xs text-right">
-              <Link to="/privacy" className="hover:text-white transition-colors">Privacy Policy</Link>
-              <Link to="/terms" className="hover:text-white transition-colors">Terms of Service</Link>
-            </div>
+          {/* Right: Legal Links */}
+          <div className="flex items-center justify-center sm:justify-end gap-4 sm:gap-6 text-[11px] sm:text-xs">
+            <Link to={ROUTES.PRIVACY} className="hover:text-white transition-colors">Privacy Policy</Link>
+            <Link to={ROUTES.TERMS} className="hover:text-white transition-colors">Terms of Service</Link>
           </div>
         </div>
       </div>

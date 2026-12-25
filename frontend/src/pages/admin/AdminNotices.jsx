@@ -108,22 +108,22 @@ export const AdminNotices = () => {
         <div className="space-y-6">
           {/* Top Actions & Filters */}
           <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4 bg-white p-4 rounded-xl shadow-sm border border-slate-200">
-            <div className="flex flex-wrap items-center gap-3 w-full lg:w-auto">
-              <div className="relative .flex-grow .lg:flex-grow-0">
+            <div className="flex flex-1 flex-wrap sm:flex-nowrap items-center gap-3 w-full lg:w-auto">
+              <div className="relative flex-1 min-w-[/140px]">
                 <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
                 <input
                   type="text"
                   placeholder="Search notices..."
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
-                  className="w-full lg:w-64 pl-9 pr-4 py-2 border .border-slate-200 rounded-lg text-sm focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 outline-none"
+                  className="w-full pl-9 pr-4 py-2 border .border-slate-200 rounded-lg text-sm focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 outline-none"
                 />
               </div>
 
               <select
                 value={categoryFilter}
                 onChange={(e) => setCategoryFilter(e.target.value)}
-                className="pl-3 pr-8 py-2 border .border-slate-200 rounded-lg text-sm bg-white text-slate-700 outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500"
+                className="flex-1 lg:flex-none min-w-[/120px] pl-3 pr-8 py-2 border .border-slate-200 rounded-lg text-sm bg-white text-slate-700 outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500"
               >
                 <option value="">All Categories</option>
                 <option value="General">General</option>
@@ -133,22 +133,22 @@ export const AdminNotices = () => {
                 <option value="Event">Event</option>
                 <option value="Circular">Circular</option>
               </select>
+            </div>
 
+            <div className="flex justify-between sm:justify-end items-center gap-3 w-full lg:w-auto">
               <select
                 value={statusFilter}
                 onChange={(e) => setStatusFilter(e.target.value)}
-                className="pl-3 pr-8 py-2 border border-slate-200 rounded-lg text-sm bg-white text-slate-700 outline-none focus:ring-2 focus:ring-emerald-500/20 .focus:border-emerald-500"
+                className="flex-1 sm:flex-none min-w-[/120px] pl-3 pr-8 py-2 border .border-slate-200 rounded-lg text-sm bg-white text-slate-700 outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500"
               >
                 <option value="">All Statuses</option>
                 <option value="Active">Active</option>
                 <option value="Inactive">Inactive</option>
               </select>
-            </div>
 
-            <div className="flex items-center gap-3">
               <button
                 onClick={openAddForm}
-                className="flex items-center gap-2 px-4 py-2 bg-emerald-600 text-white rounded-lg text-sm font-medium hover:bg-emerald-700 transition-colors"
+                className="'flex-shrink-0' flex items-center justify-center gap-2 px-4 py-2 bg-emerald-600 text-white rounded-lg text-sm font-medium hover:bg-emerald-700 transition-colors"
               >
                 <Plus className="w-4 h-4" /> Add Notice
               </button>
@@ -171,16 +171,16 @@ export const AdminNotices = () => {
           <div className="bg-white/50 border border-slate-200 rounded-xl shadow-sm overflow-hidden p-6">
             <div className="mb-4 flex items-center justify-between">
               <label className="flex items-center gap-2 text-sm font-medium text-slate-600 cursor-pointer">
-                <input 
-                  type="checkbox" 
-                  checked={notices.length > 0 && selectedIds.length === notices.length} 
-                  onChange={selectAll} 
-                  className="rounded border-slate-300 text-emerald-600 focus:ring-emerald-500 w-4 h-4" 
+                <input
+                  type="checkbox"
+                  checked={notices.length > 0 && selectedIds.length === notices.length}
+                  onChange={selectAll}
+                  className="rounded border-slate-300 text-emerald-600 focus:ring-emerald-500 w-4 h-4"
                 />
                 Select All
               </label>
             </div>
-            
+
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               {isLoading ? (
                 <div className="col-span-full py-20 text-center text-slate-500">Loading notices...</div>
@@ -188,23 +188,22 @@ export const AdminNotices = () => {
                 <div className="col-span-full py-20 text-center text-slate-500">No notices found.</div>
               ) : (
                 notices.map(notice => (
-                  <motion.div 
+                  <motion.div
                     initial={{ opacity: 0, scale: 0.95 }}
                     animate={{ opacity: 1, scale: 1 }}
-                    key={notice.id} 
-                    className={`bg-white border rounded-2xl p-5 shadow-sm hover:shadow-md transition-all relative flex flex-col justify-between ${
-                      selectedIds.includes(notice.id) ? 'border-emerald-500 ring-1 ring-emerald-500' : 'border-slate-200 hover:border-emerald-300'
-                    }`}
+                    key={notice.id}
+                    className={`bg-white border rounded-2xl p-5 shadow-sm hover:shadow-md transition-all relative flex flex-col justify-between ${selectedIds.includes(notice.id) ? 'border-emerald-500 ring-1 ring-emerald-500' : 'border-slate-200 hover:border-emerald-300'
+                      }`}
                   >
                     <div className="absolute top-4 right-4 z-10">
-                      <input 
-                        type="checkbox" 
-                        checked={selectedIds.includes(notice.id)} 
-                        onChange={() => toggleSelection(notice.id)} 
-                        className="rounded border-slate-300 text-emerald-600 focus:ring-emerald-500 w-4 h-4 cursor-pointer" 
+                      <input
+                        type="checkbox"
+                        checked={selectedIds.includes(notice.id)}
+                        onChange={() => toggleSelection(notice.id)}
+                        className="rounded border-slate-300 text-emerald-600 focus:ring-emerald-500 w-4 h-4 cursor-pointer"
                       />
                     </div>
-                    
+
                     <div className="space-y-4 pr-8">
                       <div>
                         <div className="flex items-center gap-2 mb-2 flex-wrap">
@@ -237,7 +236,7 @@ export const AdminNotices = () => {
                         {notice.status === 'Active' ? <CheckCircle2 className="w-3 h-3" /> : <XCircle className="w-3 h-3" />}
                         {notice.status}
                       </span>
-                      
+
                       <div className="flex items-center gap-1.5 relative z-10">
                         <button onClick={() => openEditForm(notice)} className="p-1.5 text-slate-400 hover:text-emerald-600 hover:bg-emerald-50 rounded-lg transition-colors border border-transparent hover:border-emerald-100" title="Edit">
                           <Edit2 className="w-4 h-4" />

@@ -25,7 +25,7 @@ export const AboutSchool = () => {
     ];
 
     return (
-        <section className="pt-16 pb-10 sm:pt-20 sm:pb-12 bg-slate-50 relative overflow-hidden">
+        <section className="pt-12 pb-8 sm:pt-20 sm:pb-12 bg-slate-50 relative overflow-hidden">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
 
@@ -54,14 +54,14 @@ export const AboutSchool = () => {
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true }}
                             transition={{ duration: 0.5, delay: 0.4 }}
-                            className="absolute -bottom-6 -right-1 sm:-right-4 z-20 bg-[#071F10] text-white p-4 sm:p-5 rounded-2xl shadow-xl max-w-[/240px] sm:max-w-64 border border-emerald-900"
+                            className="absolute -bottom-6 -right-1 sm:-right-4 z-20 bg-[#071F10] text-white p-3.5 sm:p-5 rounded-2xl shadow-xl max-w-[200px] sm:max-w-64 border border-emerald-900"
                         >
                             <div className="flex items-start gap-3">
                                 <div className="p-2 sm:p-2.5 bg-[#166534] text-lime-400 rounded-xl shadow-inner border border-emerald-700 shrink-0">
                                     <Award className="w-5 h-5 sm:w-6 sm:h-6" />
                                 </div>
                                 <div>
-                                    <h4 className="font-poppins text-xl sm:text-2xl font-black text-white">25+ <span className="text-lime-400 text-sm sm:text-base">Years</span></h4>
+                                    <h4 className="font-poppins text-lg sm:text-2xl font-black text-white">25+ <span className="text-lime-400 text-xs sm:text-base">Years</span></h4>
                                     <p className="font-inter text-[10px] sm:text-xs text-green-100/90 mt-0.5 leading-relaxed">Of Educational Leadership & Academic Glory</p>
                                 </div>
                             </div>
@@ -77,25 +77,25 @@ export const AboutSchool = () => {
                         whileInView={{ opacity: 1, x: 0 }}
                         viewport={{ once: true, amount: 0.2 }}
                         transition={{ duration: 0.6 }}
-                        className="space-y-6 lg:pl-6 order-1 lg:order-2"
+                        className="space-y-4 sm:space-y-6 lg:pl-6 order-1 lg:order-2"
                     >
                         <div>
-                            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#F0FDF4] border border-green-200 text-[#166534] text-xs font-bold uppercase tracking-wider mb-4 shadow-sm">
-                                <Sparkles className="w-4 h-4" />
+                            <div className="inline-flex items-center gap-1.5 sm:gap-2 px-3 py-1 sm:px-4 sm:py-1.5 rounded-full bg-[#F0FDF4] border border-green-200 text-[#166534] text-[10px] sm:text-xs font-bold uppercase tracking-wider mb-3 sm:mb-4 shadow-sm">
+                                <Sparkles className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                                 <span>About Apex International</span>
                             </div>
 
-                            <h2 className="font-poppins text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight">
+                            <h2 className="font-poppins text-xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight">
                                 Where Passion Meets <span className="text-[#166534]">Purpose & Knowledge</span>
                             </h2>
                         </div>
 
-                        <p className="font-inter text-slate-600 text-base sm:text-lg leading-relaxed">
+                        <p className="font-inter text-slate-600 text-sm sm:text-lg leading-relaxed">
                             Founded with a vision to redefine modern schooling, Apex International combines world-class infrastructure with compassionate mentorship. We believe every child possesses unique genius waiting to be unlocked.
                         </p>
 
                         {/* Core Pillars List */}
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 pt-1 sm:pt-2">
                             {pillars.map((pillar, idx) => (
                                 <motion.div
                                     key={idx}
@@ -104,7 +104,7 @@ export const AboutSchool = () => {
                                     whileInView="visible"
                                     custom={idx}
                                     viewport={{ once: true }}
-                                    className="flex items-start gap-4 p-5 rounded-2xl bg-white shadow-sm hover:shadow-md border border-slate-100 hover:border-[#166534]/30 transition-all group"
+                                    className="flex items-start gap-3 sm:gap-4 p-4 sm:p-5 rounded-2xl bg-white shadow-sm hover:shadow-md border border-slate-100 hover:border-[#166534]/30 transition-all group"
                                 >
                                     <div className="w-10 h-10 rounded-xl bg-[#F0FDF4] text-[#166534] flex items-center justify-center shrink-0 border border-green-100 group-hover:bg-[#166534] group-hover:text-white transition-colors">
                                         <CheckCircle2 className="w-5 h-5" />

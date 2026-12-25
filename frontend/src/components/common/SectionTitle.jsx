@@ -9,19 +9,19 @@ export const SectionTitle = ({
   className = ''
 }) => {
   return (
-    <div className={`mb-12 ${centered ? 'text-center max-w-3xl mx-auto' : ''} ${className}`}>
+    <div className={`mb-8 sm:mb-12 ${centered ? 'text-center max-w-3xl mx-auto' : ''} ${className}`}>
       {badge && (
-        <span className="inline-block px-4 py-1.5 mb-3 text-xs font-bold tracking-widest uppercase bg-[#F0FDF4] border border-[#22C55E]/30 text-[#166534] rounded-full shadow-xs">
+        <span className="inline-block px-3 py-1 sm:px-4 sm:py-1.5 mb-2.5 sm:mb-3 text-[10px] sm:text-xs font-bold tracking-widest uppercase bg-[#F0FDF4] border border-[#22C55E]/30 text-[#166534] rounded-full shadow-xs">
           {badge}
         </span>
       )}
-      <h2 className={`font-poppins text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight ${
+      <h2 className={`font-poppins text-xl sm:text-4xl md:text-5xl font-extrabold tracking-tight ${
         theme === 'light' ? 'text-white' : 'text-[#111827]'
       }`}>
         {title}
       </h2>
       {subtitle && (
-        <p className={`font-inter mt-4 text-base sm:text-lg leading-relaxed ${
+        <p className={`font-inter mt-2.5 sm:mt-4 text-sm sm:text-lg leading-relaxed ${
           theme === 'light' ? 'text-green-100' : 'text-[#4B5563]'
         }`}>
           {subtitle}

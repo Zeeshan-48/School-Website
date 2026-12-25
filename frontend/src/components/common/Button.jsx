@@ -17,9 +17,9 @@ export const Button = ({
  const baseStyles = 'inline-flex items-center justify-center font-semibold transition-all duration-300 rounded-full cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#22C55E] disabled:opacity-50 disabled:cursor-not-allowed';
  
  const sizeStyles = {
- sm: 'px-4 py-2 text-sm gap-1.5',
- md: 'px-6 py-3 text-base gap-2 shadow-md hover:shadow-lg',
- lg: 'px-8 py-3.5 text-lg gap-2.5 shadow-lg hover:shadow-xl'
+ sm: 'px-3.5 py-1.5 sm:px-4 sm:py-2 text-xs sm:text-sm gap-1.5',
+ md: 'px-4 py-2 sm:px-6 sm:py-3 text-xs sm:text-base gap-1.5 sm:gap-2 shadow-md hover:shadow-lg',
+ lg: 'px-4 py-2 sm:px-8 sm:py-3.5 text-xs sm:text-lg gap-1.5 sm:gap-2.5 shadow-lg hover:shadow-xl'
  };
 
  const variantStyles = {
@@ -35,9 +35,9 @@ export const Button = ({
 
  const content = (
  <>
- {Icon && iconPosition === 'left' && <Icon className="w-5 h-5 shrink-0" />}
+ {Icon && iconPosition === 'left' && <Icon className="w-4 h-4 sm:w-5 sm:h-5 shrink-0" />}
  <span>{children}</span>
- {Icon && iconPosition === 'right' && <Icon className="w-5 h-5 shrink-0" />}
+ {Icon && iconPosition === 'right' && <Icon className="w-4 h-4 sm:w-5 sm:h-5 shrink-0" />}
  </>
  );
 

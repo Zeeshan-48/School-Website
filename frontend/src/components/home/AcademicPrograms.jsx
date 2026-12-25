@@ -17,19 +17,19 @@ const fadeUp = {
 
 export const AcademicPrograms = () => {
  return (
- <section className="py-20 sm:py-24 bg-[#F0FDF4] text-slate-900 relative">
+ <section className="py-12 sm:py-24 bg-[#F0FDF4] text-slate-900 relative">
  <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
  
  {/* Section Header */}
- <div className="text-center max-w-3xl mx-auto mb-16">
+ <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-16">
  <motion.div
  initial={{ opacity: 0, y: 20 }}
  whileInView={{ opacity: 1, y: 0 }}
  viewport={{ once: true }}
  transition={{ duration: 0.5 }}
- className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-green-200 text-[#166534] text-xs font-bold uppercase tracking-wider shadow-sm mb-4"
+ className="inline-flex items-center gap-1.5 sm:gap-2 px-3 py-1 sm:px-4 sm:py-1.5 rounded-full bg-white border border-green-200 text-[#166534] text-[10px] sm:text-xs font-bold uppercase tracking-wider shadow-sm mb-3 sm:mb-4"
  >
- <BookOpen className="w-4 h-4 text-[#166534]" />
+ <BookOpen className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#166534]" />
  <span>Academic Excellence</span>
  </motion.div>
  
@@ -38,7 +38,7 @@ export const AcademicPrograms = () => {
  whileInView={{ opacity: 1, y: 0 }}
  viewport={{ once: true }}
  transition={{ duration: 0.5, delay: 0.1 }}
- className="font-poppins text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-slate-900 leading-tight"
+ className="font-poppins text-xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-slate-900 leading-tight"
  >
  Nurturing Curiosity Across <span className="text-[#166534]">Every Growth Stage</span>
  </motion.h2>
@@ -48,7 +48,7 @@ export const AcademicPrograms = () => {
  whileInView={{ opacity: 1, y: 0 }}
  viewport={{ once: true }}
  transition={{ duration: 0.5, delay: 0.2 }}
- className="font-inter mt-4 text-slate-600 text-base sm:text-lg leading-relaxed"
+ className="font-inter mt-2.5 sm:mt-4 text-slate-600 text-sm sm:text-lg leading-relaxed"
  >
  Our progressive curriculum seamlessly transitions learners from early play-based discovery to advanced competitive readiness.
  </motion.p>
@@ -59,7 +59,7 @@ export const AcademicPrograms = () => {
  initial="hidden"
  whileInView="visible"
  viewport={{ once: true, amount: 0.1 }}
- className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8"
+ className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6 lg:gap-8"
  >
  {ACADEMIC_PROGRAMS.map((prog, index) => (
  <motion.div
@@ -87,11 +87,11 @@ export const AcademicPrograms = () => {
  </div>
 
  {/* Content */}
- <div className="p-6">
- <span className="font-inter text-xs text-[#166534] font-bold tracking-wider uppercase block mb-1.5">
+ <div className="p-5 sm:p-6">
+ <span className="font-inter text-[11px] sm:text-xs text-[#166534] font-bold tracking-wider uppercase block mb-1 sm:mb-1.5">
  {prog.age}
  </span>
- <h3 className="font-poppins text-lg sm:text-xl font-bold text-slate-900 mb-2 group-hover:text-[#166534] transition-colors leading-snug">
+ <h3 className="font-poppins text-base sm:text-xl font-bold text-slate-900 mb-2 group-hover:text-[#166534] transition-colors leading-snug">
  {prog.title}
  </h3>
  <p className="font-inter text-slate-600 text-xs sm:text-sm leading-relaxed line-clamp-2 mb-4">

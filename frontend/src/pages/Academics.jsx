@@ -269,33 +269,33 @@ export const Academics = () => {
  initial="hidden"
  whileInView="visible"
  viewport={{ once: true, amount: 0.15 }}
- className="bg-[#071F10] text-white rounded-3xl p-8 sm:p-12 shadow-xl relative overflow-hidden"
+ className="bg-white rounded-3xl p-8 sm:p-12 border border-slate-200/90 shadow-lg relative overflow-hidden"
  >
  <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
  <motion.div variants={fadeUp} custom={0} className="lg:col-span-7 space-y-6">
- <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-900/90 border border-emerald-600/40 text-lime-400 text-xs font-bold uppercase tracking-wider">
+ <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F0FDF4] border border-green-200 text-[#166534] text-xs font-bold uppercase tracking-wider">
  <Cpu className="w-4 h-4" />
  <span>Atal Innovation Tinkering Hub</span>
  </div>
- <h2 className="font-poppins text-3xl sm:text-4xl font-extrabold text-white">
+ <h2 className="font-poppins text-3xl sm:text-4xl font-extrabold text-slate-900">
  Preparing Future Technologists & Engineers
  </h2>
- <p className="font-inter text-green-100/90 text-sm sm:text-base leading-relaxed">
+ <p className="font-inter text-slate-600 text-sm sm:text-base leading-relaxed">
  Our state-of-the-art STEM Tinkering Lab provides students from Grade 4 onwards with hands-on experience in 3D Printing, Microcontroller Robotics, Artificial Intelligence algorithms, and Renewable Energy models.
  </p>
 
  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
  {STEM_FEATURES.map((item, idx) => (
- <motion.div key={idx} variants={fadeUp} custom={idx + 1} className="bg-emerald-950/60 border border-emerald-800/60 p-4 rounded-xl backdrop-blur-xs hover:border-lime-500/50 transition-colors">
- <h4 className="font-poppins text-sm font-bold text-lime-400">{item.title}</h4>
- <p className="font-inter text-xs text-green-200/80 mt-1 leading-normal">{item.desc}</p>
+ <motion.div key={idx} variants={fadeUp} custom={idx + 1} className="bg-[#F0FDF4]/50 border border-green-100 p-4 rounded-xl hover:border-[#166534] hover:shadow-md transition-all duration-300">
+ <h4 className="font-poppins text-sm font-bold text-slate-900">{item.title}</h4>
+ <p className="font-inter text-xs text-slate-600 mt-1 leading-normal">{item.desc}</p>
  </motion.div>
  ))}
  </div>
  </motion.div>
 
  <motion.div variants={fadeUp} custom={1} className="lg:col-span-5">
- <div className="rounded-2xl overflow-hidden border-2 border-emerald-500/40 shadow-2xl group">
+ <div className="rounded-2xl overflow-hidden border border-slate-200 shadow-xl group">
  <img
  src={IMAGES.facilities.smartClassroom}
  alt="Modern classroom"
@@ -305,8 +305,8 @@ export const Academics = () => {
  </motion.div>
  </div>
  {/* Decorative Background Elements */}
- <div className="absolute top-0 right-0 w-64 h-64 bg-emerald-500/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/3 pointer-events-none" />
- <div className="absolute bottom-0 left-0 w-64 h-64 bg-lime-500/5 rounded-full blur-3xl translate-y-1/2 -translate-x-1/3 pointer-events-none" />
+ <div className="absolute top-0 right-0 w-64 h-64 bg-emerald-100/50 rounded-full blur-3xl -translate-y-1/2 translate-x-1/3 pointer-events-none" />
+ <div className="absolute bottom-0 left-0 w-64 h-64 bg-lime-100/50 rounded-full blur-3xl translate-y-1/2 -translate-x-1/3 pointer-events-none" />
  </motion.section>
 
  {/* 5. CBSE Evaluation & Grading Pattern */}

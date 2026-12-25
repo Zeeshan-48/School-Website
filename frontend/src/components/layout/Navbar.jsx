@@ -115,7 +115,7 @@ export const Navbar = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
           
           {/* Minimal Logo & Brand */}
-          <Link to={ROUTES.HOME} className="flex items-center gap-3 group">
+          <Link to={ROUTES.HOME} className="flex items-center gap-3 group shrink-0">
             <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-white p-0.5 shadow-xs border border-slate-200/80 flex items-center justify-center shrink-0 group-hover:border-[#166534] transition-colors">
               <img
                 src={schoolLogo}
@@ -124,17 +124,17 @@ export const Navbar = () => {
               />
             </div>
             <div className="flex flex-col">
-              <span className="font-poppins text-base sm:text-lg font-bold tracking-tight text-[#111827] leading-none">
+              <span className="font-poppins text-base sm:text-lg font-bold tracking-tight text-[#111827] leading-none whitespace-nowrap">
                 APEX <span className="text-[#166534]">SCHOOL</span>
               </span>
-              <span className="text-[10px] text-slate-500 font-medium tracking-wider uppercase mt-0.5">
+              <span className="text-[10px] text-slate-500 font-medium tracking-wider uppercase mt-0.5 whitespace-nowrap">
                 International Campus
               </span>
             </div>
           </Link>
 
           {/* Desktop Navigation Links */}
-          <div className="hidden lg:flex items-center gap-2 xl:gap-3">
+          <div className="hidden lg:flex items-center gap-0.5 xl:gap-2 2xl:gap-3">
             {NAV_LINKS.map((link) => {
               const isAboutLink = link.path === ROUTES.ABOUT;
               const isAcademicsLink = link.path === ROUTES.ACADEMICS;
@@ -169,7 +169,7 @@ export const Navbar = () => {
                   >
                     <Link
                       to={link.path}
-                      className={`text-xs sm:text-sm font-bold transition-all px-3.5 py-1.5 rounded-full inline-flex items-center gap-1.5 cursor-pointer ${
+                      className={`text-xs xl:text-sm font-bold transition-all px-2.5 xl:px-3.5 py-1.5 rounded-full inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap ${
                         isActive
                           ? 'bg-[#166534] text-white shadow-xs scale-105'
                           : 'text-[#4B5563] hover:text-[#166534] hover:bg-[#F0FDF4]'
@@ -222,7 +222,7 @@ export const Navbar = () => {
                 <Link
                   key={link.path}
                   to={link.path}
-                  className={`text-xs sm:text-sm font-bold transition-all px-3.5 py-1.5 rounded-full ${
+                  className={`text-xs xl:text-sm font-bold transition-all px-2.5 xl:px-3.5 py-1.5 rounded-full whitespace-nowrap ${
                     isActive
                       ? 'bg-[#166534] text-white shadow-xs scale-105'
                       : 'text-[#4B5563] hover:text-[#166534] hover:bg-[#F0FDF4]'
@@ -235,10 +235,10 @@ export const Navbar = () => {
           </div>
 
           {/* Right Action: Apply CTA */}
-          <div className="hidden lg:flex items-center gap-3">
+          <div className="hidden lg:flex items-center gap-3 shrink-0">
             <Link
               to={ROUTES.ADMISSION + '#fee-structure'}
-              className="bg-[#166534] hover:bg-[#14532d] text-white text-xs font-bold px-5 py-2.5 rounded-full shadow-xs hover:shadow-md transition-all"
+              className="bg-[#166534] hover:bg-[#14532d] text-white text-xs font-bold px-4 xl:px-5 py-2.5 rounded-full shadow-xs hover:shadow-md transition-all whitespace-nowrap"
             >
               Apply Now
             </Link>

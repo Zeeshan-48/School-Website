@@ -17,11 +17,11 @@ const fadeUp = {
 
 export const NewsEvents = () => {
  return (
- <section className="py-20 sm:py-24 bg-[#F0FDF4] text-slate-900 relative overflow-hidden">
+ <section className="py-12 sm:py-24 bg-[#F0FDF4] text-slate-900 relative overflow-hidden">
  <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
  
  {/* Section Header */}
- <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-8">
+ <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 sm:mb-16 gap-5 sm:gap-8">
  <motion.div
  initial="hidden"
  whileInView="visible"
@@ -29,12 +29,12 @@ export const NewsEvents = () => {
  variants={fadeUp}
  className="max-w-2xl"
  >
- <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-green-200 text-[#166534] text-xs font-bold uppercase tracking-wider shadow-sm mb-4">
- <BellRing className="w-4 h-4 text-[#166534]" />
+ <div className="inline-flex items-center gap-1.5 sm:gap-2 px-3 py-1 sm:px-4 sm:py-1.5 rounded-full bg-white border border-green-200 text-[#166534] text-[10px] sm:text-xs font-bold uppercase tracking-wider shadow-sm mb-3 sm:mb-4">
+ <BellRing className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#166534]" />
  <span>Campus Buzz</span>
  </div>
  
- <h2 className="font-poppins text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight">
+ <h2 className="font-poppins text-xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight">
  Latest News & <span className="text-[#166534]">Upcoming Events</span>
  </h2>
  </motion.div>
@@ -45,7 +45,7 @@ export const NewsEvents = () => {
  initial="hidden"
  whileInView="visible"
  viewport={{ once: true, amount: 0.1 }}
- className="grid grid-cols-1 md:grid-cols-3 gap-8"
+ className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-8"
  >
  {NEWS_EVENTS.map((item, index) => (
  <motion.div
@@ -73,24 +73,24 @@ export const NewsEvents = () => {
  </div>
 
  {/* Content */}
- <div className="p-6 sm:p-8 relative">
- <div className="flex items-center gap-2 text-xs text-[#166534] font-bold mb-3 uppercase tracking-wider">
- <Calendar className="w-4 h-4 text-[#166534]" />
+ <div className="p-5 sm:p-8 relative">
+ <div className="flex items-center gap-2 text-[11px] sm:text-xs text-[#166534] font-bold mb-2.5 sm:mb-3 uppercase tracking-wider">
+ <Calendar className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#166534]" />
  <span>{item.date}</span>
  </div>
 
- <h3 className="font-poppins text-xl font-bold text-slate-900 mb-3 group-hover:text-[#166534] transition-colors line-clamp-2 leading-snug">
+ <h3 className="font-poppins text-base sm:text-xl font-bold text-slate-900 mb-2 sm:mb-3 group-hover:text-[#166534] transition-colors line-clamp-2 leading-snug">
  {item.title}
  </h3>
 
- <p className="font-inter text-slate-600 text-sm leading-relaxed line-clamp-3">
+ <p className="font-inter text-slate-600 text-xs sm:text-sm leading-relaxed line-clamp-3">
  {item.summary}
  </p>
  </div>
  </div>
 
  {/* Read More Link */}
- <div className="p-6 sm:p-8 pt-0">
+ <div className="p-5 sm:p-8 pt-0">
  <Button to="/about" variant="outline" size="sm" className="w-full justify-between group-hover:bg-[#166534] group-hover:text-white group-hover:border-[#166534] transition-colors" icon={ArrowRight}>
  Read Full Notice
  </Button>

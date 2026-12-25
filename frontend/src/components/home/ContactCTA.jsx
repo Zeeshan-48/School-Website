@@ -6,30 +6,30 @@ import { SCHOOL_INFO } from '../../utils/constants';
 
 export const ContactCTA = () => {
  return (
- <section className="py-20 sm:py-24 bg-white relative overflow-hidden text-slate-900">
+ <section className="py-12 sm:py-24 bg-white relative overflow-hidden text-slate-900">
  <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
- <div className="bg-linear-to-br from-[#166534] via-[#15803d] to-[#0f532b] rounded-3xl p-8 sm:p-12 lg:p-16 border border-[#166534] shadow-2xl text-white relative overflow-hidden group">
+ <div className="bg-linear-to-br from-[#166534] via-[#15803d] to-[#0f532b] rounded-3xl p-6 sm:p-12 lg:p-16 border border-[#166534] shadow-2xl text-white relative overflow-hidden group">
 
  {/* Subtle background accent sphere */}
  <div className="absolute top-0 right-0 w-125 h-125 bg-lime-400/10 rounded-full blur-3xl pointer-events-none group-hover:bg-lime-400/20 transition-colors duration-1000" />
  <div className="absolute -bottom-32 -left-32 w-100 h-100 bg-emerald-400/10 rounded-full blur-3xl pointer-events-none" />
 
- <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center relative z-10">
+ <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-10 lg:gap-16 items-center relative z-10">
 
  {/* Left Content */}
- <div className="lg:col-span-8 space-y-8">
+ <div className="lg:col-span-8 space-y-5 sm:space-y-8">
  <motion.div
  initial={{ opacity: 0, y: 20 }}
  whileInView={{ opacity: 1, y: 0 }}
  viewport={{ once: true }}
  transition={{ duration: 0.5 }}
  >
- <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-lime-400/10 border border-lime-400/20 text-lime-400 text-xs font-bold uppercase tracking-wider shadow-sm mb-4">
- <Sparkles className="w-4 h-4" />
+ <div className="inline-flex items-center gap-1.5 sm:gap-2 px-3 py-1 sm:px-4 sm:py-1.5 rounded-full bg-lime-400/10 border border-lime-400/20 text-lime-400 text-[10px] sm:text-xs font-bold uppercase tracking-wider shadow-sm mb-3 sm:mb-4">
+ <Sparkles className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
  <span>Admissions Open for Session 2026-2027</span>
  </div>
  
- <h2 className="font-poppins text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-tight">
+ <h2 className="font-poppins text-xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-tight">
  Begin Your Child's Journey Towards <span className="text-lime-400 drop-shadow-md">Excellence & Success</span>
  </h2>
  </motion.div>
@@ -39,7 +39,7 @@ export const ContactCTA = () => {
  whileInView={{ opacity: 1, y: 0 }}
  viewport={{ once: true }}
  transition={{ duration: 0.5, delay: 0.1 }}
- className="font-inter text-green-50 text-base sm:text-lg max-w-2xl leading-relaxed"
+ className="font-inter text-green-50 text-sm sm:text-lg max-w-2xl leading-relaxed"
  >
  Seats are limited for Nursery to Grade 11. Schedule a personalized campus tour or talk with our admissions counsellor today.
  </motion.p>
@@ -50,7 +50,7 @@ export const ContactCTA = () => {
  whileInView={{ opacity: 1, y: 0 }}
  viewport={{ once: true }}
  transition={{ duration: 0.5, delay: 0.2 }}
- className="flex flex-wrap items-center gap-5 pt-2"
+ className="flex flex-wrap items-center gap-3 sm:gap-5 pt-1 sm:pt-2"
  >
  <Button to="/admission#fee-structure" variant="white" size="lg" icon={ArrowRight}>
  Apply Online Now
@@ -67,9 +67,9 @@ export const ContactCTA = () => {
  whileInView={{ opacity: 1, x: 0 }}
  viewport={{ once: true }}
  transition={{ duration: 0.6, delay: 0.3 }}
- className="lg:col-span-4 bg-white p-8 sm:p-10 rounded-3xl border border-slate-100 space-y-6 shadow-xl text-slate-900"
+ className="lg:col-span-4 bg-white p-6 sm:p-10 rounded-3xl border border-slate-100 space-y-4 sm:space-y-6 shadow-xl text-slate-900"
  >
- <h3 className="font-poppins text-xl font-bold text-slate-900 pb-4 border-b border-slate-100">
+ <h3 className="font-poppins text-lg sm:text-xl font-bold text-slate-900 pb-3 sm:pb-4 border-b border-slate-100">
  Admissions Helpline
  </h3>
 

@@ -136,7 +136,7 @@ export const Admission = () => {
  custom={idx}
  className="bg-white rounded-3xl p-6 border border-slate-200/80 shadow-md hover:shadow-xl hover:border-[#166534] hover:-translate-y-1 transition-all duration-300 relative overflow-hidden group"
  >
- <span className="text-5xl font-extrabold font-poppins text-emerald-50 group-hover:text-emerald-100 transition-colors block mb-4">
+ <span className="text-5xl font-extrabold font-poppins text-emerald-600/20 group-hover:text-emerald-600/40 transition-colors block mb-4">
  {step.step}
  </span>
  <h3 className="font-poppins text-lg font-bold text-slate-900 mb-2 relative z-10">
@@ -226,7 +226,7 @@ export const Admission = () => {
  </motion.div>
 
  {/* Fee Breakdown Display */}
- <motion.div variants={fadeUp} custom={2} className="lg:col-span-7 bg-[#071F10] text-white rounded-3xl p-8 sm:p-10 space-y-6 shadow-2xl relative overflow-hidden">
+ <motion.div variants={fadeUp} custom={2} className="lg:col-span-7 bg-[#166534] text-white rounded-3xl p-8 sm:p-10 space-y-6 shadow-2xl relative overflow-hidden">
  <div className="flex items-center justify-between pb-5 border-b border-emerald-800/60 relative z-10">
  <div>
  <span className="text-xs font-bold text-lime-400 uppercase tracking-widest block mb-1">Fee Overview</span>

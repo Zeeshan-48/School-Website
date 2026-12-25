@@ -35,19 +35,19 @@ export const GalleryPreview = () => {
  const [selectedImage, setSelectedImage] = useState(null);
 
  return (
- <section className="py-20 sm:py-24 bg-white text-slate-900 relative">
+ <section className="py-12 sm:py-24 bg-white text-slate-900 relative">
  <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
  {/* Section Header */}
- <div className="text-center max-w-3xl mx-auto mb-16">
+ <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-16">
  <motion.div
  initial={{ opacity: 0, y: 20 }}
  whileInView={{ opacity: 1, y: 0 }}
  viewport={{ once: true }}
  transition={{ duration: 0.5 }}
- className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#F0FDF4] border border-green-200 text-[#166534] text-xs font-bold uppercase tracking-wider mb-4 shadow-sm"
+ className="inline-flex items-center gap-1.5 sm:gap-2 px-3 py-1 sm:px-4 sm:py-1.5 rounded-full bg-[#F0FDF4] border border-green-200 text-[#166534] text-[10px] sm:text-xs font-bold uppercase tracking-wider mb-3 sm:mb-4 shadow-sm"
  >
- <Camera className="w-4 h-4 text-[#166534]" />
+ <Camera className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#166534]" />
  <span>Campus Life & Moments</span>
  </motion.div>
 
@@ -56,7 +56,7 @@ export const GalleryPreview = () => {
  whileInView={{ opacity: 1, y: 0 }}
  viewport={{ once: true }}
  transition={{ duration: 0.5, delay: 0.1 }}
- className="font-poppins text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight"
+ className="font-poppins text-xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight"
  >
  Life at Apex in <span className="text-[#166534]">Pictures & Memories</span>
  </motion.h2>
@@ -66,7 +66,7 @@ export const GalleryPreview = () => {
  whileInView={{ opacity: 1, y: 0 }}
  viewport={{ once: true }}
  transition={{ duration: 0.5, delay: 0.2 }}
- className="font-inter mt-4 text-slate-600 text-base sm:text-lg leading-relaxed"
+ className="font-inter mt-2.5 sm:mt-4 text-slate-600 text-sm sm:text-lg leading-relaxed"
  >
  A glimpse into our vibrant cultural festivals, athletic victories, science exhibitions, and daily campus joy.
  </motion.p>
@@ -77,7 +77,7 @@ export const GalleryPreview = () => {
  initial="hidden"
  whileInView="visible"
  viewport={{ once: true, amount: 0.1 }}
- className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-12"
+ className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 mb-8 sm:mb-12"
  >
  {GALLERY_ITEMS.slice(0, 3).map((item, index) => (
  <motion.div
@@ -85,7 +85,7 @@ export const GalleryPreview = () => {
  variants={fadeUp}
  custom={index}
  onClick={() => setSelectedImage(item)}
- className="group relative h-72 rounded-3xl overflow-hidden cursor-pointer bg-slate-100 border border-slate-200/80 shadow-md hover:shadow-xl hover:border-[#166534]/50 transition-all duration-300 hover:-translate-y-1.5"
+ className="group relative h-60 sm:h-72 rounded-3xl overflow-hidden cursor-pointer bg-slate-100 border border-slate-200/80 shadow-md hover:shadow-xl hover:border-[#166534]/50 transition-all duration-300 hover:-translate-y-1.5"
  >
  <LazyImage
  src={item.url}
@@ -109,8 +109,8 @@ export const GalleryPreview = () => {
  </div>
 
  {/* Title & Caption */}
- <div className="absolute bottom-5 left-5 right-5 text-white space-y-1.5">
- <h3 className="font-poppins text-lg font-bold leading-snug text-white">
+ <div className="absolute bottom-5 left-5 right-5 text-white space-y-1">
+ <h3 className="font-poppins text-base sm:text-lg font-bold leading-snug text-white">
  {item.title}
  </h3>
  <p className="font-inter text-xs text-white line-clamp-1">

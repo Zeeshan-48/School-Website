@@ -26,11 +26,11 @@ const fadeUp = {
 
 export const FacilitiesPreview = () => {
  return (
- <section className="py-20 sm:py-24 bg-white text-slate-900 relative overflow-hidden">
+ <section className="py-12 sm:py-24 bg-white text-slate-900 relative overflow-hidden">
  <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
  
  {/* Header */}
- <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-8">
+ <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 sm:mb-16 gap-5 sm:gap-8">
  <motion.div
  initial="hidden"
  whileInView="visible"
@@ -38,12 +38,12 @@ export const FacilitiesPreview = () => {
  variants={fadeUp}
  className="max-w-2xl"
  >
- <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#F0FDF4] border border-green-200 text-[#166534] text-xs font-bold uppercase tracking-wider shadow-sm mb-4">
- <Sparkles className="w-4 h-4" />
+ <div className="inline-flex items-center gap-1.5 sm:gap-2 px-3 py-1 sm:px-4 sm:py-1.5 rounded-full bg-[#F0FDF4] border border-green-200 text-[#166534] text-[10px] sm:text-xs font-bold uppercase tracking-wider shadow-sm mb-3 sm:mb-4">
+ <Sparkles className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
  <span>World-Class Campus</span>
  </div>
  
- <h2 className="font-poppins text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight">
+ <h2 className="font-poppins text-xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight">
  Infrastructure Built for <span className="text-[#166534]">Inspiration & Safety</span>
  </h2>
  </motion.div>
@@ -100,11 +100,11 @@ export const FacilitiesPreview = () => {
  </div>
 
  {/* Content Overlay */}
- <div className="p-6 sm:p-8 relative z-10 bg-white -mt-10 mx-5 mb-5 rounded-2xl border border-slate-100 group-hover:border-green-200 transition-colors shadow-lg group-hover:shadow-xl">
- <h3 className="font-poppins text-xl font-bold text-slate-900 mb-2 group-hover:text-[#166534] transition-colors leading-snug">
+ <div className="p-5 sm:p-8 relative z-10 bg-white -mt-10 mx-4 sm:mx-5 mb-4 sm:mb-5 rounded-2xl border border-slate-100 group-hover:border-green-200 transition-colors shadow-lg group-hover:shadow-xl">
+ <h3 className="font-poppins text-base sm:text-xl font-bold text-slate-900 mb-1.5 sm:mb-2 group-hover:text-[#166534] transition-colors leading-snug">
  {facility.title}
  </h3>
- <p className="font-inter text-slate-600 text-sm leading-relaxed line-clamp-3">
+ <p className="font-inter text-slate-600 text-xs sm:text-sm leading-relaxed line-clamp-3">
  {facility.shortDesc}
  </p>
  </div>

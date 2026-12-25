@@ -3,7 +3,7 @@ import { SCHOOL_INFO } from '../utils/constants';
 
 const PrivacyPolicy = () => {
   return (
-    <main className="min-h-screen bg-slate-50 pt-[/76px]">
+    <main className="min-h-screen bg-slate-50 pt-[/73px] sm:pt-[/77px]">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-0 pb-8 sm:pb-12">
         <div className="bg-white rounded-3xl p-6 sm:p-10 shadow-sm border border-slate-200">
           <h1 className="text-3xl sm:text-4xl font-bold text-slate-900 mb-4 font-poppins">Privacy Policy</h1>

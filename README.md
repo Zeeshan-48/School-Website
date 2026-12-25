@@ -5,6 +5,7 @@ A comprehensive, full-stack school website designed to showcase the institution 
 ## Features
 
 - **Public Website:** Beautiful, responsive UI built with modern web technologies, showcasing school facilities, faculty, gallery, notices, and admission processes.
+- **Admin Login:**Username: admin, Password: password123
 - **Admin Dashboard:** Secure authentication system to manage various aspects of the school:
   - **Admissions:** Review and process student admission applications.
   - **Inquiries:** Handle contact forms and parent inquiries.

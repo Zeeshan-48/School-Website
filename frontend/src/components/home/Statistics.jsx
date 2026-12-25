@@ -22,7 +22,7 @@ export const Statistics = () => {
  ];
 
  return (
- <section className="py-20 sm:py-24 bg-linear-to-b from-[#F0FDF4] via-white to-white text-slate-900 relative overflow-hidden border-t border-green-100">
+ <section className="py-12 sm:py-24 bg-linear-to-b from-[#F0FDF4] via-white to-white text-slate-900 relative overflow-hidden border-t border-green-100">
  {/* Background Soft Glow Accents */}
  <div className="absolute top-1/2 left-0 w-125 h-125 bg-[#166534]/5 rounded-full blur-3xl pointer-events-none -translate-y-1/2 -translate-x-1/2" />
  <div className="absolute top-1/2 right-0 w-125 h-125 bg-lime-400/5 rounded-full blur-3xl pointer-events-none -translate-y-1/2 translate-x-1/2" />
@@ -30,15 +30,15 @@ export const Statistics = () => {
  <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
  
  {/* Header Badge */}
- <div className="text-center mb-16">
+ <div className="text-center mb-8 sm:mb-16">
  <motion.div
  initial={{ opacity: 0, y: 20 }}
  whileInView={{ opacity: 1, y: 0 }}
  viewport={{ once: true }}
  transition={{ duration: 0.5 }}
- className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-green-200 text-[#166534] text-xs font-bold uppercase tracking-wider shadow-sm"
+ className="inline-flex items-center gap-1.5 sm:gap-2 px-3 py-1 sm:px-4 sm:py-1.5 rounded-full bg-white border border-green-200 text-[#166534] text-[10px] sm:text-xs font-bold uppercase tracking-wider shadow-sm"
  >
- <Sparkles className="w-4 h-4" />
+ <Sparkles className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
  <span>Proven Track Record of Excellence</span>
  </motion.div>
  </div>
@@ -48,7 +48,7 @@ export const Statistics = () => {
  initial="hidden"
  whileInView="visible"
  viewport={{ once: true, amount: 0.1 }}
- className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6 lg:gap-8"
+ className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 sm:gap-6 lg:gap-8"
  >
  {stats.map((stat, idx) => {
  const IconComponent = stat.icon;
@@ -57,20 +57,20 @@ export const Statistics = () => {
  key={stat.id}
  variants={fadeUp}
  custom={idx}
- className="group relative bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 text-center shadow-md hover:shadow-xl hover:border-[#166534]/50 hover:-translate-y-1.5 transition-all duration-300"
+ className="group relative bg-white rounded-3xl p-5 sm:p-8 border border-slate-200/80 text-center shadow-md hover:shadow-xl hover:border-[#166534]/50 hover:-translate-y-1.5 transition-all duration-300"
  >
  {/* Icon Box */}
- <div className="w-16 h-16 mx-auto rounded-2xl bg-[#166534] text-lime-400 flex items-center justify-center mb-6 shadow-lg group-hover:scale-110 group-hover:-rotate-3 transition-transform duration-300 border border-emerald-700">
- <IconComponent className="w-8 h-8" />
+ <div className="w-12 h-12 sm:w-16 sm:h-16 mx-auto rounded-2xl bg-[#166534] text-lime-400 flex items-center justify-center mb-4 sm:mb-6 shadow-lg group-hover:scale-110 group-hover:-rotate-3 transition-transform duration-300 border border-emerald-700">
+ <IconComponent className="w-6 h-6 sm:w-8 sm:h-8" />
  </div>
 
  {/* Counter Value */}
- <div className="font-poppins text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight group-hover:text-[#166534] transition-colors">
+ <div className="font-poppins text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight group-hover:text-[#166534] transition-colors">
  {stat.value}
  </div>
 
  {/* Metric Label */}
- <div className="font-poppins text-sm font-bold text-slate-900 mt-2">
+ <div className="font-poppins text-xs sm:text-sm font-bold text-slate-900 mt-1.5 sm:mt-2">
  {stat.label}
  </div>
 

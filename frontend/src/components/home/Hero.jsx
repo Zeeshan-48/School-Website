@@ -50,9 +50,9 @@ export const Hero = () => {
     const slide = HERO_SLIDES[currentSlide];
 
     return (
-        // mt-[76px] perfectly offsets the navbar. 
-        // min-h-[calc(100vh-76px)] ensures a full screen banner profile.
-        <section className="relative w-full bg-slate-950 mt-[/6px] min-h-[calc(100vh-76px)] flex items-center overflow-hidden">
+        // mt-[73px] on mobile and mt-[77px] on sm+ perfectly offset the fixed navbar.
+        // min-h-[43vh] on mobile keeps the compact mobile banner, and lg:min-h-[calc(100vh-77px)] fits the full screen on desktop.
+        <section className="relative w-full bg-slate-950 mt-[73px/] sm:mt-[77px/] min-h-[43vh] lg:min-h-[calc(100vh-77px)] flex items-center overflow-hidden">
 
             {/* Carousel Layer */}
             <div className="absolute inset-0 z-0">
@@ -81,26 +81,26 @@ export const Hero = () => {
             {/* Side Floating Navigation Controls */}
             <button
                 onClick={prevSlide}
-                className="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 z-20 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-slate-950/40 hover:bg-[#166534] text-white border border-white/20 hover:border-lime-400 backdrop-blur-md flex items-center justify-center transition-all duration-300 shadow-2xl cursor-pointer hover:scale-110 group"
+                className="absolute left-2 sm:left-6 top-1/2 -translate-y-1/2 z-20 w-8 h-8 sm:w-12 sm:h-12 rounded-full bg-slate-950/40 hover:bg-[#166534] text-white border border-white/20 hover:border-lime-400 backdrop-blur-md flex items-center justify-center transition-all duration-300 shadow-2xl cursor-pointer hover:scale-110 group"
                 aria-label="Previous Slide"
             >
-                <ChevronLeft className="w-5 h-5 sm:w-6 sm:h-6 text-white group-hover:-translate-x-0.5 transition-transform" />
+                <ChevronLeft className="w-4 h-4 sm:w-6 sm:h-6 text-white group-hover:-translate-x-0.5 transition-transform" />
             </button>
 
             <button
                 onClick={nextSlide}
-                className="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 z-20 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-slate-950/40 hover:bg-[#166534] text-white border border-white/20 hover:border-lime-400 backdrop-blur-md flex items-center justify-center transition-all duration-300 shadow-2xl cursor-pointer hover:scale-110 group"
+                className="absolute right-2 sm:right-6 top-1/2 -translate-y-1/2 z-20 w-8 h-8 sm:w-12 sm:h-12 rounded-full bg-slate-950/40 hover:bg-[#166534] text-white border border-white/20 hover:border-lime-400 backdrop-blur-md flex items-center justify-center transition-all duration-300 shadow-2xl cursor-pointer hover:scale-110 group"
                 aria-label="Next Slide"
             >
-                <ChevronRight className="w-5 h-5 sm:w-6 sm:h-6 text-white group-hover:translate-x-0.5 transition-transform" />
+                <ChevronRight className="w-4 h-4 sm:w-6 sm:h-6 text-white group-hover:translate-x-0.5 transition-transform" />
             </button>
 
             {/* Content Container */}
-            <div className="relative z-10 w-full h-full max-w-7xl mx-auto px-12 sm:px-20 lg:px-8 py-8 sm:py-10 lg:py-0">
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 h-full items-center">
+            <div className="relative z-10 w-full h-full max-w-7xl mx-auto px-12 sm:px-20 lg:px-20 2xl:px-8 py-8 sm:py-10 lg:py-5 2xl:py-8">
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 xl:gap-12 h-full items-center">
 
                     {/* Left Column: Carousel Content */}
-                    <div className="lg:col-span-7 space-y-3 sm:space-y-4 flex flex-col items-center lg:items-start text-center lg:text-left">
+                    <div className="lg:col-span-7 space-y-2.5 sm:space-y-4 flex flex-col items-center lg:items-start text-center lg:text-left">
 
                         {/* Badge */}
                         <motion.div
@@ -108,9 +108,9 @@ export const Hero = () => {
                             initial={{ opacity: 0, y: 20 }}
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ duration: 0.6, delay: 0.3 }}
-                            className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#F0FDF4]/90 border border-green-400/40 text-[#166534] text-xs sm:text-sm font-bold backdrop-blur-md shadow-sm"
+                            className="inline-flex items-center gap-1.5 sm:gap-2 px-3 py-1 sm:px-4 sm:py-1.5 rounded-full bg-[#F0FDF4]/90 border border-green-400/40 text-[#166534] text-[10px] sm:text-sm font-bold backdrop-blur-md shadow-sm"
                         >
-                            <Award className="w-4 h-4 text-[#166534]" />
+                            <Award className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#166534]" />
                             <span className="uppercase tracking-wider">{slide.badge}</span>
                         </motion.div>
 
@@ -120,7 +120,7 @@ export const Hero = () => {
                             initial={{ opacity: 0, y: 20 }}
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ duration: 0.6, delay: 0.4 }}
-                            className="font-poppins text-2xl sm:text-4xl lg:text-5xl xl:text-6xl font-extrabold text-white leading-tight tracking-tight drop-shadow-lg"
+                            className="font-poppins text-[21px] sm:text-4xl lg:text-4xl xl:text-5xl 2xl:text-6xl font-extrabold text-white leading-tight tracking-tight drop-shadow-lg"
                         >
                             {slide.title}
                         </motion.h1>
@@ -131,7 +131,7 @@ export const Hero = () => {
                             initial={{ opacity: 0, y: 20 }}
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ duration: 0.6, delay: 0.5 }}
-                            className="font-inter text-slate-200 text-xs sm:text-base lg:text-lg sm:leading-relaxed max-w-xl mb-4 sm:mb-6 drop-shadow-md"
+                            className="font-inter text-slate-200 text-xs sm:text-base lg:text-lg leading-relaxed max-w-xl mb-2 sm:mb-6 drop-shadow-md"
                         >
                             {slide.subtitle}
                         </motion.p>
@@ -142,7 +142,7 @@ export const Hero = () => {
                             initial={{ opacity: 0, y: 20 }}
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ duration: 0.6, delay: 0.6 }}
-                            className="flex flex-wrap items-center justify-center lg:justify-start gap-3 sm:gap-5 pt-2"
+                            className="flex flex-wrap items-center justify-center lg:justify-start gap-2.5 sm:gap-5 pt-1 sm:pt-2"
                         >
                             <Button to={slide.ctaPrimaryLink} variant="primary" size="lg" icon={ArrowRight}>
                                 {slide.ctaPrimary}
@@ -153,7 +153,7 @@ export const Hero = () => {
                         </motion.div>
 
                         {/* Carousel Indicator Dots */}
-                        <div className="flex items-center justify-center lg:justify-start gap-2.5 pt-6 sm:pt-8 w-full">
+                        <div className="flex items-center justify-center lg:justify-start gap-2 sm:gap-2.5 pt-3 sm:pt-8 w-full">
                             {HERO_SLIDES.map((_, index) => (
                                 <button
                                     key={index}
@@ -174,17 +174,17 @@ export const Hero = () => {
                         transition={{ duration: 0.8, delay: 0.4 }}
                         className="hidden lg:block lg:col-span-5"
                     >
-                        <div className="bg-white/95 backdrop-blur-xl p-8 sm:p-10 rounded-3xl border border-white/40 shadow-2xl text-slate-900 relative group overflow-hidden">
+                        <div className="bg-white/95 backdrop-blur-xl p-6 2xl:p-9 rounded-3xl border border-white/40 shadow-2xl text-slate-900 relative group overflow-hidden">
                             <div className="absolute top-0 right-0 w-32 h-32 bg-lime-400/10 rounded-full blur-2xl pointer-events-none group-hover:bg-lime-400/20 transition-colors duration-500" />
 
                             {/* Form Header */}
-                            <div className="flex items-center justify-between pb-5 mb-5 border-b border-slate-100">
+                            <div className="flex items-center justify-between pb-3.5 mb-3.5 2xl:pb-4 2xl:mb-4 border-b border-slate-100">
                                 <div>
                                     <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#166534] bg-[#F0FDF4] px-3.5 py-1.5 rounded-full border border-green-200">
                                         <Sparkles className="w-3.5 h-3.5" />
                                         <span className="uppercase tracking-wider">Admissions Open 2026-27</span>
                                     </span>
-                                    <h3 className="font-poppins text-2xl font-extrabold text-slate-900 mt-3">
+                                    <h3 className="font-poppins text-xl 2xl:text-2xl font-extrabold text-slate-900 mt-2 2xl:mt-2.5">
                                         Quick Admission Enquiry
                                     </h3>
                                 </div>
@@ -214,7 +214,7 @@ export const Hero = () => {
                                         animate={{ opacity: 1 }}
                                         exit={{ opacity: 0 }}
                                         onSubmit={handleSubmit}
-                                        className="space-y-5"
+                                        className="space-y-3.5 2xl:space-y-4"
                                     >
                                         {/* Parent Name */}
                                         <div>
@@ -229,7 +229,7 @@ export const Hero = () => {
                                                     placeholder="Enter your full name"
                                                     value={formData.parentName}
                                                     onChange={(e) => setFormData({ ...formData, parentName: e.target.value })}
-                                                    className="w-full pl-12 pr-4 py-3.5 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#166534] transition-all shadow-sm"
+                                                    className="w-full pl-12 pr-4 py-2.5 2xl:py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#166534] transition-all shadow-sm"
                                                 />
                                             </div>
                                         </div>
@@ -247,7 +247,7 @@ export const Hero = () => {
                                                     placeholder="+91 98765 43210"
                                                     value={formData.phone}
                                                     onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                                                    className="w-full pl-12 pr-4 py-3.5 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#166534] transition-all shadow-sm"
+                                                    className="w-full pl-12 pr-4 py-2.5 2xl:py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#166534] transition-all shadow-sm"
                                                 />
                                             </div>
                                         </div>
@@ -262,7 +262,7 @@ export const Hero = () => {
                                                 <select
                                                     value={formData.grade}
                                                     onChange={(e) => setFormData({ ...formData, grade: e.target.value })}
-                                                    className="w-full pl-12 pr-4 py-3.5 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#166534] transition-all shadow-sm appearance-none cursor-pointer"
+                                                    className="w-full pl-12 pr-4 py-2.5 2xl:py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#166534] transition-all shadow-sm appearance-none cursor-pointer"
                                                 >
                                                     <option value="Nursery">Nursery / Pre-KG</option>
                                                     <option value="KG">LKG / UKG</option>
@@ -276,13 +276,13 @@ export const Hero = () => {
                                         {/* Submit Button */}
                                         <button
                                             type="submit"
-                                            className="w-full bg-[#166534] hover:bg-emerald-800 text-white font-bold py-4 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 flex items-center justify-center gap-2 cursor-pointer mt-4 group"
+                                            className="w-full bg-[#166534] hover:bg-emerald-800 text-white font-bold py-3 2xl:py-3.5 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 flex items-center justify-center gap-2 cursor-pointer mt-2 2xl:mt-3 group"
                                         >
                                             <Send className="w-4 h-4 text-lime-400 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 transition-transform" />
                                             <span>Submit Admission Enquiry</span>
                                         </button>
 
-                                        <p className="text-[11px] text-center text-slate-500 pt-2 font-medium">
+                                        <p className="text-[11px] text-center text-slate-500 pt-0.5 font-medium">
                                             🔒 Your information is confidential & protected.
                                         </p>
                                     </motion.form>

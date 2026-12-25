@@ -157,13 +157,13 @@ export const About = () => {
  initial="hidden"
  whileInView="visible"
  viewport={{ once: true, amount: 0.15 }}
- className="bg-[#071F10] text-white rounded-3xl p-8 sm:p-12 lg:p-16 shadow-2xl relative overflow-hidden"
+ className="bg-white rounded-3xl p-8 sm:p-12 lg:p-16 border border-slate-200/90 shadow-lg relative overflow-hidden"
  >
  <motion.div variants={fadeUp} custom={0} className="text-center max-w-2xl mx-auto mb-12 relative z-10">
- <span className="text-xs font-bold text-lime-400 uppercase tracking-widest bg-emerald-900/90 px-4 py-1.5 rounded-full border border-emerald-600/40">
+ <span className="text-xs font-bold text-[#166534] uppercase tracking-widest bg-[#F0FDF4] px-4 py-1.5 rounded-full border border-green-200">
  Certifications & Standards
  </span>
- <h3 className="font-poppins text-3xl sm:text-4xl font-extrabold text-white mt-4">
+ <h3 className="font-poppins text-3xl sm:text-4xl font-extrabold text-slate-900 mt-4">
  Recognized for World-Class Educational Quality
  </h3>
  </motion.div>
@@ -174,20 +174,20 @@ export const About = () => {
  key={idx}
  variants={fadeUp}
  custom={idx + 1} 
- className="bg-emerald-950/60 border border-emerald-800/60 rounded-2xl p-6 backdrop-blur-md hover:bg-emerald-900/80 hover:border-lime-500/50 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
+ className="bg-[#F0FDF4]/50 border border-green-100 rounded-2xl p-6 hover:border-[#166534] transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
  >
- <div className="w-16 h-16 mx-auto bg-emerald-900/80 rounded-full flex items-center justify-center mb-4">
- <CheckCircle2 className="w-8 h-8 text-lime-400" />
+ <div className="w-16 h-16 mx-auto bg-white border border-green-100 rounded-full flex items-center justify-center mb-4">
+ <CheckCircle2 className="w-8 h-8 text-[#166534]" />
  </div>
- <h4 className="font-poppins text-lg font-bold text-white mb-2">{acc.name}</h4>
- <p className="text-sm text-green-200/80 font-inter leading-relaxed">{acc.desc}</p>
+ <h4 className="font-poppins text-lg font-bold text-slate-900 mb-2">{acc.name}</h4>
+ <p className="text-sm text-slate-600 font-inter leading-relaxed">{acc.desc}</p>
  </motion.div>
  ))}
  </div>
 
  {/* Decorative Elements */}
- <div className="absolute -top-32 -right-32 w-96 h-96 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none" />
- <div className="absolute -bottom-32 -left-32 w-96 h-96 bg-lime-500/10 rounded-full blur-3xl pointer-events-none" />
+ <div className="absolute -top-32 -right-32 w-96 h-96 bg-emerald-100/50 rounded-full blur-3xl pointer-events-none" />
+ <div className="absolute -bottom-32 -left-32 w-96 h-96 bg-lime-100/50 rounded-full blur-3xl pointer-events-none" />
  </motion.section>
 
  {/* 7. Admission CTA Banner */}

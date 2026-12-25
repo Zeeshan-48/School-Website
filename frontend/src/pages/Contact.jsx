@@ -217,7 +217,7 @@ export const Contact = () => {
  <motion.div variants={fadeUp} custom={1} className="lg:col-span-5 space-y-6">
  
  {/* Office Timings Card */}
- <div className="bg-[#071F10] text-white rounded-3xl p-8 sm:p-10 border border-emerald-800 shadow-xl space-y-6 relative overflow-hidden">
+ <div className="bg-[#166534] text-white rounded-3xl p-8 sm:p-10 border border-emerald-800 shadow-xl space-y-6 relative overflow-hidden">
  <h3 className="font-poppins text-xl font-bold text-white flex items-center gap-3 relative z-10">
  <div className="w-10 h-10 rounded-xl bg-emerald-900 text-lime-400 flex items-center justify-center border border-emerald-700/50">
  <Clock className="w-5 h-5" />
